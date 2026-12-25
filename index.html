@@ -1,24 +1,24 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#100d20">
-    <meta name="description" content="Gatha AI - Your pixel-powered AI assistant.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#181c13">
+    <meta name="description" content="Gatha AI is a lightweight pixel-styled AI assistant. Ask anything and get an answer in seconds.">
 
     <title>Gatha AI — Pixel Edition</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="gatha_ai_bot_icon.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Preload the avatar used in the first paint -->
+    <link rel="preload" as="image" href="gatha_ai_bot_icon.png">
 
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
@@ -28,97 +28,83 @@
     <div class="app-container">
 
         <!-- HEADER -->
-        <header class="header">
-
+        <header class="app-header">
             <div class="brand">
-                <div class="brand-icon">
-                    <i class="fa-solid fa-robot"></i>
-                </div>
-
-                <div class="brand-info">
-                    <h2>GATHA<span></span></h2>
-                    <p>PIXEL EDITION</p>
+                <img class="brand-mark" src="gatha_ai_bot_icon.png" alt="" width="36" height="36">
+                <div class="brand-text">
+                    <span class="brand-name">GATHA</span>
+                    <span class="brand-sub">Pixel Edition</span>
                 </div>
             </div>
 
-            <div class="status">
-                <span class="status-dot"></span>
-                <span>ONLINE</span>
+            <div class="status" id="connection-status" data-state="online" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-label" id="status-label">Online</span>
             </div>
-
         </header>
 
+        <!-- CHAT -->
+        <main class="main-content" id="main-content">
 
-        <!-- MAIN CHAT -->
-        <main class="main-content">
-
-            <!-- WELCOME SCREEN -->
-            <section class="info">
-
-                <div class="welcome-icon">
-                    <i class="fa-solid fa-robot"></i>
-                </div>
-
-                <p class="welcome-label">WELCOME TO</p>
-
-                <h1>Chatbot</h1>
-
-                <p class="welcome-description">
-                    Your pixel-powered AI assistant.
-                    Ask anything and let's explore!
+            <!-- EMPTY STATE -->
+            <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+                <img class="welcome-mark" src="gatha_ai_bot_icon.png" alt="" width="76" height="76">
+                <p class="welcome-eyebrow">Gatha AI</p>
+                <h1 id="welcome-title">What can I help you with?</h1>
+                <p class="welcome-copy">
+                    Ask Gatha anything — from quick questions to ideas you want to think through.
                 </p>
-
-                <div class="welcome-decoration">
-                    <span>◆</span>
-                    <span>◆</span>
-                    <span>◆</span>
-                </div>
-
+                <p class="welcome-hint">
+                    <kbd>Enter</kbd> to send
+                    <span class="hint-sep" aria-hidden="true">·</span>
+                    <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line
+                </p>
             </section>
 
-
-            <!-- CHAT AREA -->
-            <section class="chat-container">
-
-                <div id="chat-log"></div>
-
-            </section>
-
+            <!-- MESSAGES -->
+            <div
+                class="chat-log"
+                id="chat-log"
+                role="log"
+                aria-live="polite"
+                aria-relevant="additions text"
+                aria-label="Conversation with Gatha"
+            ></div>
         </main>
 
+        <!-- COMPOSER -->
+        <footer class="composer">
+            <div class="composer-inner">
+                <form class="composer-form" id="composer-form" autocomplete="off">
+                    <label class="sr-only" for="user-input">Message Gatha</label>
 
-        <!-- INPUT AREA -->
-        <footer class="input-container">
+                    <textarea
+                        id="user-input"
+                        name="message"
+                        rows="1"
+                        placeholder="Message Gatha..."
+                        enterkeyhint="send"
+                        autocomplete="off"
+                        autocapitalize="sentences"
+                        spellcheck="true"
+                    ></textarea>
 
-            <div class="input-wrapper">
+                    <button type="submit" class="send-button" id="send-button" aria-label="Send message" disabled>
+                        <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <line x1="21" y1="3" x2="10.5" y2="13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                            <path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <span class="send-spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
 
-                <input
-                    type="text"
-                    id="user-input"
-                    placeholder="Type your message..."
-                    autocomplete="off"
-                >
-
-                <button id="send-button" aria-label="Send message">
-
-                    <i class="fa-solid fa-paper-plane" id="button-icon"></i>
-
-                </button>
-
+                <p class="composer-meta">Powered by Gatha AI</p>
             </div>
-
-            <p class="footer-text">
-                <i class="fa-solid fa-bolt"></i>
-                POWERED BY GATHA AI
-            </p>
-
         </footer>
-
     </div>
-
 
     <!-- JAVASCRIPT -->
     <script src="index.js"></script>
-
 </body>
+
 </html>
